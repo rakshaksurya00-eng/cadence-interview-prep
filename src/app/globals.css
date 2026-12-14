@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f1ec;
+  --bg-muted: #eae7df;
+  --ink-primary: #14181f;
+  --ink-secondary: #4a5565;
+  --ink-muted: #687385;
+  --border-hairline: #e2dfd7;
+  --border-strong: #cbc6bb;
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #0c625b;
+  --accent-primary-soft: #e7f6f3;
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef5e7;
+  --accent-indigo: #3730a3;
+  --accent-indigo-soft: #eef2ff;
+  --accent-danger: #b91c1c;
+  --accent-danger-soft: #fef2f2;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 2px rgba(20, 24, 31, 0.04), 0 4px 14px rgba(20, 24, 31, 0.03);
+  --shadow-elevated: 0 10px 30px rgba(20, 24, 31, 0.09), 0 2px 8px rgba(20, 24, 31, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cohesive, restrained motion system */
+@keyframes cadenceFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes cadenceFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cadenceScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.motion-enter {
+  animation: cadenceFadeUp 280ms var(--ease-out-expo) both;
+}
+
+.motion-enter-d1 {
+  animation: cadenceFadeUp 300ms var(--ease-out-expo) 45ms both;
+}
+
+.motion-enter-d2 {
+  animation: cadenceFadeUp 320ms var(--ease-out-expo) 90ms both;
+}
+
+.motion-enter-d3 {
+  animation: cadenceFadeUp 340ms var(--ease-out-expo) 135ms both;
+}
+
+.motion-dialog {
+  animation: cadenceScaleIn 210ms var(--ease-out-expo) both;
+}
+
+.motion-fade {
+  animation: cadenceFadeIn 200ms ease-out both;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  border-radius: 14px;
+}
+
+.surface-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  border-radius: 14px;
+  transition: transform 200ms var(--ease-out-expo),
+    border-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-1px);
+}
+
+.progress-bar-fill {
+  transition: width 420ms var(--ease-out-expo);
+}
+
+/* Respect both OS reduced-motion setting and in-app reduced-motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .motion-enter-d1,
+  .motion-enter-d2,
+  .motion-enter-d3,
+  .motion-dialog,
+  .motion-fade {
+    animation: none !important;
+  }
+
+  .surface-card-interactive,
+  .surface-card-interactive:hover,
+  .progress-bar-fill {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+html[data-reduce-motion="true"] .motion-enter,
+html[data-reduce-motion="true"] .motion-enter-d1,
+html[data-reduce-motion="true"] .motion-enter-d2,
+html[data-reduce-motion="true"] .motion-enter-d3,
+html[data-reduce-motion="true"] .motion-dialog,
+html[data-reduce-motion="true"] .motion-fade {
+  animation: none !important;
+}
+
+html[data-reduce-motion="true"] .surface-card-interactive,
+html[data-reduce-motion="true"] .surface-card-interactive:hover,
+html[data-reduce-motion="true"] .progress-bar-fill {
+  transition: none !important;
+  transform: none !important;
 }
